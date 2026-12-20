@@ -278,8 +278,10 @@ from model import get_G
 
 MISSING = object()
 
-# Folder where the PDF figures and the .npz arrays are saved
+# Folder where the PDF figures are saved
 OUT_DIR = "/content/drive/MyDrive/Colab Notebooks/ASRGAN/samples"
+# Sub-folder inside samples/ where the NumPy (.npz) arrays are saved
+NPY_DIR = os.path.join(OUT_DIR, "numpy_results")
 
 
 def create_cmap(col1, col2 = (0,0,0)):
@@ -350,13 +352,14 @@ def compare_pred(image_low, image_high, model, name = '', save = False, cmap = '
 
     if save:
         os.makedirs(OUT_DIR, exist_ok=True)
+        os.makedirs(NPY_DIR, exist_ok=True)   # creates samples/numpy_results/ if it does not exist
 
-        # 1) figure as PDF
+        # 1) figure as PDF  -> samples/
         plt.tight_layout()
         plt.savefig(os.path.join(OUT_DIR, "tiles_%s.pdf" % name), transparent=False)
 
-        # 2) the four arrays as NumPy (.npz)
-        np.savez_compressed(os.path.join(OUT_DIR, "tiles_%s.npz" % name),
+        # 2) the four arrays as NumPy (.npz)  -> samples/numpy_results/
+        np.savez_compressed(os.path.join(NPY_DIR, "tiles_%s.npz" % name),
                             low=image0,
                             high=image1,
                             generated=image2,
@@ -370,6 +373,3 @@ def load_G(g=MISSING):
     if g is not MISSING:
         G.load_weights(g)
     return G
-#     if g is not MISSING:
-#         G.load_weights(g)
-#     return G
